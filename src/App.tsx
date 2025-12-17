@@ -13,17 +13,17 @@ function App() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   
-  // This key forces the file input to completely reset when "Clear Chat" is clicked
+  //completely reset when "Clear Chat" is clicked
   const [sessionKey, setSessionKey] = useState(0);
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom
+  // aquto scroll to bottom
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
-  // 1. Handle File Upload
+  //handel file upload
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -43,13 +43,13 @@ function App() {
     }
   };
 
-  // 2. Clear Chat (Resets UI and Input)
+  //clear chat
   const clearChat = () => {
     setMessages([]);
     setSessionKey(prev => prev + 1);
   };
 
-  // 3. Reset Brain (Wipes Backend Memory)
+  // reset brain (clear backend memory)
   const resetBrain = async () => {
     if(!confirm("Are you sure you want to delete all AI memory?")) return;
     try {
@@ -57,11 +57,11 @@ function App() {
       clearChat();
       alert("🧠 Memory Wiped.");
     } catch (e) {
-      clearChat(); // Clear UI even if backend fails
+      clearChat(); // clear UI even if backend fails
     }
   };
 
-  // 4. Send Message Logic
+  //dend message logic 
   const sendMessage = async () => {
     if (!input.trim()) return;
     
@@ -71,7 +71,7 @@ function App() {
     setLoading(true);
 
     try {
-      // Prepare history for backend
+      // prepare history for backend
       const historyPayload = messages.map(m => ({
         role: m.role === 'bot' ? 'assistant' : 'user',
         content: m.content
@@ -104,7 +104,7 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* SIDEBAR */}
+      {/* side bar */}
       <div className="sidebar">
         <div className="sidebar-header">
           <h2>🤖 ConsultPro</h2>
@@ -115,7 +115,6 @@ function App() {
           <div className="control-group">
             <label className="upload-btn">
               <Upload size={18} /> Upload Document
-              {/* key={sessionKey} ensures this input is fresh when chat is cleared */}
               <input 
                 key={sessionKey}
                 type="file" 
@@ -137,11 +136,11 @@ function App() {
         </div>
       </div>
 
-      {/* MAIN CHAT AREA */}
+      {/* main chat area */}
       <div className="chat-area">
         <div className="messages-container">
           
-          {/* EMPTY STATE: ANIMATED ROBOT */}
+          {/* default animated robot */}
           {messages.length === 0 && (
             <div className="empty-state">
               <div className="robot-container">
@@ -156,11 +155,11 @@ function App() {
               </div>
               
               <h3>How can I help you today?</h3>
-              <p>Upload a document to get started.</p>
+              <p>Where should we start?</p>
             </div>
           )}
 
-          {/* CHAT MESSAGES */}
+          {/* chat messages */}
           {messages.map((m, i) => (
             <div key={i} className={`message-wrapper ${m.role}`}>
               <div className="avatar">
@@ -169,7 +168,7 @@ function App() {
               <div className="message-bubble">
                 <div className="msg-content">{m.content}</div>
                 
-                {/* Sources Section */}
+                {/* sourse section */}
                 {m.sources && m.sources.length > 0 && (
                   <div className="sources">
                     <div className="source-title"><FileText size={12} /> Sources:</div>
@@ -182,7 +181,7 @@ function App() {
             </div>
           ))}
 
-          {/* LOADING ANIMATION (iOS Style) */}
+          {/* loading animation  */}
           {loading && (
             <div className="message-wrapper bot">
               <div className="avatar"><Bot size={20} /></div>
@@ -194,11 +193,11 @@ function App() {
             </div>
           )}
           
-          {/* Scroll Anchor */}
+          {/* scroll anchor*/}
           <div ref={bottomRef} />
         </div>
 
-        {/* INPUT AREA */}
+        {/* input area */}
         <div className="input-container">
           <div className="input-wrapper">
             <input 
